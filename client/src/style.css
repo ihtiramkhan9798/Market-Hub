@@ -133,3 +133,24 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.15}
 @media(prefers-reduced-motion:reduce){.product:hover .art-button .product-photo{transform:none}}
 @media(min-width:701px) and (max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category .product-photo{width:48px;height:54px;flex-basis:48px}.category span strong{font-size:13px}}
 @media(max-width:345px){.category-grid{grid-template-columns:minmax(0,1fr)}.category .product-photo{width:52px;height:48px;flex-basis:52px}.category span strong{font-size:14px}.category span small{display:block;font-size:10px}}
+
+/* On small screens, a simple right-side navigation drawer. */
+.mobile-nav-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(88vw,380px);max-width:100%;height:100dvh;max-height:100dvh;border-radius:20px 0 0 20px;border:0;border-left:1px solid var(--line);box-shadow:-12px 0 40px #09172b44;overflow-y:auto;overscroll-behavior:contain}
+.mobile-nav-dialog .dialog-inner{padding:20px 17px max(22px,env(safe-area-inset-bottom));min-height:100%}
+.mobile-nav-dialog .dialog-head{position:sticky;top:-20px;background:var(--surface);z-index:1;padding:14px 0 16px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.mobile-nav-dialog .dialog-head h2{font-family:var(--font-display);font-size:23px;font-weight:800}
+.mobile-menu-nav{display:flex;flex-direction:column;gap:5px;padding:12px 0}
+.mobile-menu-link,.mobile-category-link{display:flex;align-items:center;gap:12px;background:transparent;color:var(--ink);border:1px solid transparent;text-align:left;border-radius:11px;width:100%;padding:12px 11px;min-height:48px;font-size:14px;font-weight:600;line-height:1.35}
+.mobile-menu-link span{flex:1;min-width:0}.mobile-menu-link>svg:first-child{color:var(--blue-text);flex:none}.mobile-menu-link>svg:last-child,.mobile-category-link svg{color:var(--muted);flex:none}
+.mobile-menu-link:hover,.mobile-menu-link.expanded,.mobile-category-link:hover{background:var(--soft);border-color:var(--line)}
+.mobile-menu-link svg.rotate{transform:rotate(180deg)}
+.mobile-submenu{border-left:2px solid var(--line);margin:0 0 5px 22px;padding:3px 0 3px 9px;animation:section-in .2s ease both}
+.mobile-category-link{font-weight:500;font-size:12px;min-height:44px;justify-content:space-between;padding:9px;overflow-wrap:anywhere}
+.mobile-category-link.all-categories{font-weight:700;color:var(--blue-text)}
+.mobile-menu-divider{height:1px;background:var(--line);margin:6px 9px}
+.market-footer #about,.market-footer #contact{scroll-margin-top:90px}
+body:has(.mobile-nav-dialog[open]){overflow:hidden}
+@keyframes mobile-aside-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.mobile-nav-dialog[open]{animation:mobile-aside-in .25s cubic-bezier(.2,.8,.25,1) both}
+.mobile-nav-dialog[open] .dialog-inner{animation:none}
+@media(prefers-reduced-motion:reduce){.mobile-nav-dialog[open],.mobile-submenu{animation:none}}
