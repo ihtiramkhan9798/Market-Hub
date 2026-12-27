@@ -21,6 +21,6 @@ services:
       - key: ADMIN_PASSWORD_HASH
         sync: false
       - key: DEMO_ENABLED
-        value: "true"
+        value: "false"
       - key: AI_ENABLED
         value: "false"

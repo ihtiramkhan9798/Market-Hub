@@ -53,7 +53,7 @@ export function mountMarket(app,store,{secure=false,enableDemo=true,ai=null}={})
  const notify=async(userId,text)=>{const n=await store.insert('notifications',{userId,text,read:false,createdAt:now()});bus.emit(userId,n)};
  const limits=new Map();
  const limiter=(max,windowMs)=>(req,res,next)=>{const key=req.ip+':'+req.path,t=Date.now();let row=limits.get(key);if(!row||t>=row.until)row={count:0,until:t+windowMs};row.count++;limits.set(key,row);if(limits.size>10000){for(const [k,v] of limits){if(v.until<t)limits.delete(k)}if(limits.size>10000)limits.clear()}if(row.count>max)return res.status(429).json({error:'Too many requests. Try again later.'});next()};
- app.use('/api',wrap(async(req,res,next)=>{req.user=await sessionUser(store,req);if(!['GET','HEAD','OPTIONS'].includes(req.method)&&req.headers['x-mh-action']!=='1')fail(403,'Missing same-origin action header');next()}));
+ app.use('/api',wrap(async(req,res,next)=>{req.user=await sessionUser(store,req);if(req.user?.demo&&!enableDemo)req.user=null;if(!['GET','HEAD','OPTIONS'].includes(req.method)&&req.headers['x-mh-action']!=='1')fail(403,'Missing same-origin action header');next()}));
  app.get('/api/health',wrap(async(_req,res)=>{await store.health();res.json({ok:true,stage:2,storage:store.storage,demo:true,ai:Boolean(ai)})}));
  app.get('/api/auth/me',wrap(async(req,res)=>res.json({user:req.user?publicUser(req.user):null})));
  app.post('/api/auth/register',limiter(10,300000),wrap(async(req,res)=>{
