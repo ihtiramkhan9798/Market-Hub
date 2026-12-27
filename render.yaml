@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: markethub-demo
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB
+        value: markethub_demo
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: AI_ENABLED
+        value: "false"
