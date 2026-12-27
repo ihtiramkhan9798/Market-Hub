@@ -42,7 +42,8 @@ export async function createStore(uri){
   db.collection('orders').createIndex({buyerId:1,checkoutKey:1},{unique:true}),
   db.collection('reviews').createIndex({buyerId:1,productId:1},{unique:true}),
   db.collection('notifications').createIndex({userId:1,createdAt:-1}),
-  db.collection('audit').createIndex({createdAt:-1})
+  db.collection('audit').createIndex({createdAt:-1}),
+  db.collection('chatMessages').createIndex({orderId:1,lineId:1,createdAt:1})
  ]);
  return new MongoStore(conn)
 }

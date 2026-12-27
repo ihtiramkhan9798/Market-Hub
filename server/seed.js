@@ -13,5 +13,12 @@ export async function seed(store,{adminEmail=process.env.ADMIN_EMAIL,adminPasswo
   const email=normalizeEmail(adminEmail),existing=await store.one('users',{email});
   if(!existing)await store.insert('users',{_id:'market-admin',email,name:'MarketHub Admin',role:'admin',approved:true,passwordHash:adminPasswordHash||await passwordHash(adminPassword),createdAt:now()});
   else if(existing.role!=='admin')throw Error('Admin email conflicts with non-admin account');
+  else if(adminPasswordHash&&existing.passwordHash!==adminPasswordHash){
+   if(!/^scrypt:[0-9a-f]{32}:[0-9a-f]{128}$/.test(adminPasswordHash))throw Error('Invalid administrator hash');
+   await store.transaction(async tx=>{
+    await tx.update('users',{_id:existing._id,role:'admin'},{$set:{passwordHash:adminPasswordHash}});
+    for(const session of await tx.list('sessions',{userId:existing._id},500))await tx.remove('sessions',{_id:session._id,userId:existing._id});
+   });
+  }
  }
 }
