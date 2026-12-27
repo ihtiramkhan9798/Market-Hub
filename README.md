@@ -21,7 +21,7 @@ npm run dev
 ```
 Open the Vite localhost URL (typically http://localhost:5173). Express uses port 4000. Run `npm test` for production build and isolated integration tests, or `npm run build && npm start` for a local production-style build at http://localhost:4000.
 
-Without `MONGO_URI`, local development uses a fresh in-memory database seeded with eight illustrative listings. Data is not persistent in memory mode. To use a local MongoDB replica set or Atlas, copy .env.example to .env, set URI and DB name. Checkout transactions require a replica set (Atlas supplies one). Never commit .env.
+Without `MONGO_URI`, local development uses a fresh in-memory database seeded with forty illustrative listings across ten categories. Data is not persistent in memory mode. To use a local MongoDB replica set or Atlas, copy .env.example to .env, set URI and DB name. Checkout transactions require a replica set (Atlas supplies one). Never commit .env.
 
 ### Try the workflows
 Use the account icon to register your own buyer or seller account. Public one-click demo accounts are disabled. Buyer: search a product, wishlist it, add to shopping bag, adjust quantity, choose demo checkout and coupon DEMO10. Try the simulated declined payment, then successful checkout. Seller: create product, update stock, view orders and analytics. To exercise one seller's order, create a seller listing, buy it with a separate demo buyer, then use the seller account to process, ship and deliver. Use fictional data for this educational deployment; the administrator can approve a seller registration.
