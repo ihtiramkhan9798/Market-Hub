@@ -53,3 +53,24 @@ html[data-campaign=home]{--blue:#07759C;--blue-text:#036C92;--soft:#E8F6FC}html[
 @keyframes offer-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.offer-track{animation:none;will-change:auto;transform:none;width:auto;justify-content:center}.offer-group .offer-message:not(:first-child),.offer-group:nth-child(2),.offer-pause{display:none}.offer-message{white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;gap:5px 10px}.offer-window{mask-image:none}}
 @media(max-width:600px){.offer-message{font-size:11px;gap:9px}.offer-message strong{font-size:12px}}
+
+/* Premium responsive marketplace footer */
+.market-footer{padding:0;background:#10213a;color:#eef3fc;border-top:1px solid #ffffff12}
+.market-footer .market-footer-shell{display:block;padding-top:35px;padding-bottom:21px}
+.footer-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:25px;border-bottom:1px solid #ffffff1c}
+.footer-eyebrow{font-size:10px;letter-spacing:.13em;color:#b6c5df;font-weight:700;display:block;margin-bottom:9px}
+.market-footer .footer-brand{display:inline-flex;color:#fff;font-size:27px;letter-spacing:-1.4px;align-items:center}.market-footer .footer-brand b{color:#facc15}.market-footer .footer-brand span{background:#facc15;color:#10213a}
+.footer-top{border:1px solid #ffffff38;background:#ffffff08;color:#f4f7fc;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:600}.footer-top:hover{background:#ffffff14;border-color:#facc15}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.35fr) minmax(0,.8fr) minmax(0,1.2fr);gap:28px;padding:29px 0}
+.footer-grid h2{font-size:14px;color:#f8fafc;letter-spacing:.01em;margin:0 0 14px;font-weight:700}
+.market-footer p,.market-footer nav button,.market-footer nav a,.market-footer section a{color:#bfcee5;font-size:12px;line-height:1.6}
+.market-footer p{margin:0 0 12px}.market-footer nav button,.market-footer nav a{display:block;text-align:left;border:0;padding:4px 0;background:none;overflow-wrap:anywhere}.market-footer nav button:hover,.market-footer nav a:hover,.market-footer section a:hover{color:#facc15;text-decoration:underline}
+.footer-category-links{display:grid;grid-template-columns:1fr;gap:0}
+.footer-demo-note{border-left:2px solid #facc15;padding-left:10px;font-size:11px!important;line-height:1.5!important}
+.market-footer .footer-contact-row{display:flex;align-items:flex-start;gap:9px;margin-bottom:12px;overflow-wrap:anywhere}.footer-contact-row svg{color:#facc15;flex:none;margin-top:2px}
+.footer-information{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;padding:16px 0;border-top:1px solid #ffffff1a}
+.footer-information details summary{cursor:pointer;font-weight:600;font-size:12px;color:#dce6f7}.footer-information details p{margin:9px 0 0}
+.footer-bottom{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff1a;padding-top:17px}.footer-bottom p{font-size:11px;margin:0;display:flex;align-items:center;gap:6px}.footer-bottom svg{color:#facc15;flex:none}
+html[data-theme=dark] .market-footer{background:#0b1424;border-color:#334155}
+@media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 22px}.market-footer .market-footer-shell{padding-top:26px}}
+@media(max-width:520px){.footer-intro{align-items:flex-start;gap:10px}.market-footer .footer-brand{font-size:23px}.footer-eyebrow{font-size:9px;letter-spacing:.07em}.footer-top{font-size:10px;padding:9px}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.footer-grid section:first-child,.footer-grid section:last-child{grid-column:1/-1}.footer-information{grid-template-columns:1fr}.footer-bottom{display:block}.footer-bottom p+p{margin-top:5px}.market-footer .market-footer-shell{padding-bottom:56px}}
