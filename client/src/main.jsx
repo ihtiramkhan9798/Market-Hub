@@ -2,6 +2,7 @@ import React,{useEffect,useState,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ShoppingBag,Search,Heart,Moon,Sun,ArrowRight,ChevronLeft,ChevronRight,Pause,Play,Menu,X,Package,ShieldCheck,Store,Headphones,Filter,ChevronDown,Check,AlertCircle,Monitor,Shirt,House,Compass,Mail,MapPin,ArrowUp} from 'lucide-react';
 import '@fontsource/inter/latin-400.css';import '@fontsource/inter/latin-600.css';import '@fontsource/inter/latin-700.css';
+import '@fontsource/manrope/latin-600.css';import '@fontsource/manrope/latin-700.css';import '@fontsource/manrope/latin-800.css';
 import './style.css';
 import {campaigns,SLIDE_MS,nextCampaign} from './campaigns.js';
 import {useHomepageMotion} from './useHomepageMotion.js';
