@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /api/products
+Allow: /api/categories
+Disallow: /api/
+Disallow: /admin/
+Allow: /
+
+Sitemap: https://market-hub-demo.onrender.com/sitemap.xml
